@@ -1,0 +1,11 @@
+{
+  "app.title": "Maintenance Console",
+  "work_orders.title": "Work orders",
+  "work_orders.create": "Create work order",
+  "work_orders.empty": "No work orders",
+  "work_orders.loading": "Loading…",
+  "work_orders.error": "Failed to load work orders",
+  "actions.complete": "Mark complete",
+  "actions.cancel": "Cancel",
+  "actions.save": "Save"
+}

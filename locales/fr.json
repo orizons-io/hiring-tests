@@ -1,0 +1,11 @@
+{
+  "app.title": "Console de maintenance",
+  "work_orders.title": "Ordres de travail",
+  "work_orders.create": "Créer un ordre",
+  "work_orders.empty": "Aucun ordre de travail",
+  "work_orders.loading": "Chargement…",
+  "work_orders.error": "Impossible de charger les ordres de travail",
+  "actions.complete": "Marquer terminé",
+  "actions.cancel": "Annuler",
+  "actions.save": "Enregistrer"
+}
