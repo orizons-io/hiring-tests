@@ -1,56 +1,47 @@
-# Orizons Frontend Take-Home — Maintenance Operator Console
+# Orizons Hiring Tests
 
-This is a take-home test from Orizons. Read **`BRIEF.md`** first.
+Take-home technical tests for engineering candidates. Each subdirectory is a self-contained test you can hand to a candidate.
 
-## Quickstart
+## Tests
+
+| Test | Time | Audience | Status |
+|---|---|---|---|
+| [`frontend/`](./frontend) | ~4 hours | Mid-to-senior frontend / fullstack engineers | ✅ Ready |
+| `backend/` | ~4 hours | Mid-to-senior backend engineers | 🔜 Coming next |
+| `fullstack/` | ~6–8 hours | Mid-to-senior fullstack engineers | 🔜 Coming next |
+
+## Philosophy
+
+These tests assume candidates use **AI coding agents** (Claude Code, Cursor, etc.). We're not measuring raw code production — we're measuring judgment, taste, AI direction, and product sense.
+
+Each test scores candidates on four pillars:
+
+1. **Problem understanding** — Did they scope ruthlessly?
+2. **AI direction** — Did they steer the agent or just paste output?
+3. **Product / UX taste** — Does the result feel polished?
+4. **Engineering discipline** — Tests, types, no broken windows.
+
+Every test ships with three deliverable templates the candidate must fill:
+
+- `AGENTS.md` — agent rules they extend
+- `PROMPTS.md` — annotated prompts with at least one steering moment
+- `DECISIONS.md` — explicit trade-off doc
+
+## How to send a test
+
+1. Pick the right test directory (e.g. `frontend/`)
+2. Tarball it or grant repo access to the candidate
+3. Point them at the test's `BRIEF.md`
+4. Set a deadline (typically 1 week to deliver ~4h of work)
+
+## How to review a submission
 
 ```bash
-yarn install
-yarn dev
+./<test-dir>/scripts/review.sh <path-to-candidate-repo>
 ```
 
-Open http://localhost:5173. The mock API is wired — no backend needed.
+Then score using the matching sheet in the internal `orizon-backend/docs/hiring/` folder.
 
-You should see the placeholder home page list 10 sites. Replace this page with the work-orders library described in `BRIEF.md`.
+## License
 
-## Commands
-
-```bash
-yarn dev          # start dev server
-yarn build        # production build
-yarn preview      # preview production build
-yarn tsc --noEmit # type-check (must pass before submitting)
-yarn lint         # eslint
-yarn test         # if you add tests, point this at your runner of choice
-```
-
-## What's in the box
-
-- Vite + React 18 + TypeScript (strict)
-- Tailwind CSS + Orizons design tokens (`src/tokens.css`)
-- shadcn/ui primitives (`src/components/ui/`) — 8 components installed
-- TanStack Query (with devtools)
-- React Hook Form + Zod
-- MSW (`src/mocks/`) — seeded GMAO data, ~200–600ms latency, 5% random errors
-- i18n stub with French as default (`locales/`)
-
-## What you ship
-
-Read these in order:
-
-1. **`BRIEF.md`** — what to build
-2. **`DESIGN.md`** — visual language to match
-3. **`AGENTS.md`** — starter agent rules; extend it
-4. **`PROMPTS.md`** — fill with your prompts
-5. **`DECISIONS.md`** — fill with your trade-offs
-
-## Reviewer-facing tooling
-
-The Orizons team will run `./scripts/review.sh` to bootstrap your submission. As long as `yarn install && yarn dev` works on a fresh machine, you're good.
-
-## Reference
-
-- Design screenshots: `public/reference/`
-- Mock data: `src/mocks/seed.ts`
-- API types: `src/api/types.ts`
-- API handlers: `src/mocks/handlers.ts` (don't modify — it's the test harness)
+Internal Orizons hiring material. Public for transparency, but the rubric and reviewer notes stay private.
