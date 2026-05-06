@@ -1,5 +1,5 @@
 {
-  "name": "vite-temp",
+  "name": "orizon-hiring-test-frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "format": "prettier --write 'src/**/*.{ts,tsx,css,json}'",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -36,11 +37,13 @@
     "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.5.0",
     "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
     "msw": "^2.14.3",
     "postcss": "^8.5.14",
+    "prettier": "^3.8.3",
     "tailwindcss": "^3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.2",
