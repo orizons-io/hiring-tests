@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# Orizons Frontend Take-Home — Maintenance Operator Console
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a take-home test from Orizons. Read **`BRIEF.md`** first.
 
-Currently, two official plugins are available:
+## Quickstart
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn install
+yarn dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173. The mock API is wired — no backend needed.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+You should see the placeholder home page list 10 sites. Replace this page with the work-orders library described in `BRIEF.md`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Commands
+
+```bash
+yarn dev          # start dev server
+yarn build        # production build
+yarn preview      # preview production build
+yarn tsc --noEmit # type-check (must pass before submitting)
+yarn lint         # eslint
+yarn test         # if you add tests, point this at your runner of choice
 ```
+
+## What's in the box
+
+- Vite + React 18 + TypeScript (strict)
+- Tailwind CSS + Orizons design tokens (`src/tokens.css`)
+- shadcn/ui primitives (`src/components/ui/`) — 8 components installed
+- TanStack Query (with devtools)
+- React Hook Form + Zod
+- MSW (`src/mocks/`) — seeded GMAO data, ~200–600ms latency, 5% random errors
+- i18n stub with French as default (`locales/`)
+
+## What you ship
+
+Read these in order:
+
+1. **`BRIEF.md`** — what to build
+2. **`DESIGN.md`** — visual language to match
+3. **`AGENTS.md`** — starter agent rules; extend it
+4. **`PROMPTS.md`** — fill with your prompts
+5. **`DECISIONS.md`** — fill with your trade-offs
+
+## Reviewer-facing tooling
+
+The Orizons team will run `./scripts/review.sh` to bootstrap your submission. As long as `yarn install && yarn dev` works on a fresh machine, you're good.
+
+## Reference
+
+- Design screenshots: `public/reference/`
+- Mock data: `src/mocks/seed.ts`
+- API types: `src/api/types.ts`
+- API handlers: `src/mocks/handlers.ts` (don't modify — it's the test harness)
